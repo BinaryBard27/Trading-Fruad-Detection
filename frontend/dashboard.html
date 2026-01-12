@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TradeSentinel Dashboard - Monitor fraud detection in real-time">
+    <title>Dashboard | TradeSentinel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/light-theme.css">
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <span class="logo-text">TradeSentinel</span>
+            </a>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <span class="nav-section-title">Overview</span>
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="analytics">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Analytics</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-section-title">Security</span>
+                <a href="#" class="nav-item" data-page="alerts">
+                    <i class="fas fa-bell"></i>
+                    <span>Alerts</span>
+                    <span class="badge" id="alertBadge">0</span>
+                </a>
+                <a href="#" class="nav-item" data-page="analyze">
+                    <i class="fas fa-microscope"></i>
+                    <span>Analyze Trade</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-section-title">Operations</span>
+                <a href="#" class="nav-item" data-page="trades">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Trades</span>
+                </a>
+                <a href="#" class="nav-item" data-page="users">
+                    <i class="fas fa-users"></i>
+                    <span>Users</span>
+                </a>
+                <a href="#" class="nav-item" data-page="stocks">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Stocks</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-section-title">System</span>
+                <a href="#" class="nav-item" data-page="model">
+                    <i class="fas fa-brain"></i>
+                    <span>ML Model</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <span class="user-name" id="userName">Admin</span>
+                    <span class="user-role" id="userRole">Analyst</span>
+                </div>
+                <button class="logout-btn" id="logoutBtn" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="breadcrumb">
+                    <span class="breadcrumb-item">TradeSentinel</span>
+                    <i class="fas fa-chevron-right"></i>
+                    <span class="breadcrumb-item active" id="currentPage">Dashboard</span>
+                </div>
+            </div>
+
+            <div class="top-bar-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search trades, users, alerts...">
+                </div>
+
+                <div class="top-bar-actions">
+                    <button class="action-btn" id="refreshBtn" title="Refresh Data">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button class="action-btn notification-btn" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-dot"></span>
+                    </button>
+                    <div class="status-indicator">
+                        <span class="status-dot online"></span>
+                        <span>System Online</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="content-wrapper" id="contentWrapper">
+            <!-- Dashboard Page -->
+            <div class="page-content active" id="page-dashboard">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon trades">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Total Trades</span>
+                            <span class="stat-value" id="totalTrades">0</span>
+                            <span class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 12.5%
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon alerts">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Active Alerts</span>
+                            <span class="stat-value" id="totalAlerts">0</span>
+                            <span class="stat-change negative">
+                                <i class="fas fa-arrow-up"></i> 5.2%
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon fraud">
+                            <i class="fas fa-user-secret"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Fraud Rate</span>
+                            <span class="stat-value" id="fraudRate">0%</span>
+                            <span class="stat-change positive">
+                                <i class="fas fa-arrow-down"></i> 2.1%
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon risk">
+                            <i class="fas fa-chart-area"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Avg Risk Score</span>
+                            <span class="stat-value" id="avgRiskScore">0</span>
+                            <span class="stat-change neutral">
+                                <i class="fas fa-minus"></i> 0.3%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-grid">
+                    <div class="chart-card large">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-chart-line"></i> Fraud Detection Trends</h3>
+                            <div class="chart-controls">
+                                <button class="chart-btn active" data-range="7d">7D</button>
+                                <button class="chart-btn" data-range="30d">30D</button>
+                                <button class="chart-btn" data-range="90d">90D</button>
+                            </div>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="trendsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-pie-chart"></i> Alert Distribution</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="alertsChart"></canvas>
+                        </div>
+                        <div class="chart-legend" id="alertsLegend"></div>
+                    </div>
+                </div>
+
+                <!-- Recent Alerts & Activity -->
+                <div class="panels-grid">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-bell"></i> Recent Alerts</h3>
+                            <a href="#" class="view-all" data-page="alerts">View All <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="panel-body">
+                            <div class="alerts-list" id="recentAlerts">
+                                <div class="loading-skeleton">
+                                    <div class="skeleton-item"></div>
+                                    <div class="skeleton-item"></div>
+                                    <div class="skeleton-item"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-shield-alt"></i> Threat Breakdown</h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="threat-list" id="threatBreakdown">
+                                <div class="threat-item">
+                                    <div class="threat-icon wash">
+                                        <i class="fas fa-sync"></i>
+                                    </div>
+                                    <div class="threat-info">
+                                        <span class="threat-name">Wash Trading</span>
+                                        <div class="threat-bar">
+                                            <div class="threat-fill" style="width: 35%"></div>
+                                        </div>
+                                    </div>
+                                    <span class="threat-count" id="washCount">0</span>
+                                </div>
+                                <div class="threat-item">
+                                    <div class="threat-icon volume">
+                                        <i class="fas fa-chart-bar"></i>
+                                    </div>
+                                    <div class="threat-info">
+                                        <span class="threat-name">Volume Spike</span>
+                                        <div class="threat-bar">
+                                            <div class="threat-fill" style="width: 28%"></div>
+                                        </div>
+                                    </div>
+                                    <span class="threat-count" id="volumeCount">0</span>
+                                </div>
+                                <div class="threat-item">
+                                    <div class="threat-icon timing">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="threat-info">
+                                        <span class="threat-name">Unusual Timing</span>
+                                        <div class="threat-bar">
+                                            <div class="threat-fill" style="width: 20%"></div>
+                                        </div>
+                                    </div>
+                                    <span class="threat-count" id="timingCount">0</span>
+                                </div>
+                                <div class="threat-item">
+                                    <div class="threat-icon rapid">
+                                        <i class="fas fa-bolt"></i>
+                                    </div>
+                                    <div class="threat-info">
+                                        <span class="threat-name">Rapid Trading</span>
+                                        <div class="threat-bar">
+                                            <div class="threat-fill" style="width: 17%"></div>
+                                        </div>
+                                    </div>
+                                    <span class="threat-count" id="rapidCount">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Status -->
+                <div class="model-status-card">
+                    <div class="model-header">
+                        <div class="model-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="model-info">
+                            <h3>ML Detection Engine</h3>
+                            <p>Isolation Forest Anomaly Detection</p>
+                        </div>
+                        <div class="model-status" id="modelStatus">
+                            <span class="status-badge loading">Checking...</span>
+                        </div>
+                    </div>
+                    <div class="model-metrics">
+                        <div class="metric">
+                            <span class="metric-value" id="modelFeatures">0</span>
+                            <span class="metric-label">Features</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">100</span>
+                            <span class="metric-label">Estimators</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">20%</span>
+                            <span class="metric-label">Contamination</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">&lt;50ms</span>
+                            <span class="metric-label">Latency</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts Page -->
+            <div class="page-content" id="page-alerts">
+                <div class="page-header">
+                    <h2><i class="fas fa-bell"></i> Security Alerts</h2>
+                    <div class="page-actions">
+                        <select class="filter-select" id="alertLevelFilter">
+                            <option value="">All Levels</option>
+                            <option value="critical">Critical</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                        <select class="filter-select" id="alertStatusFilter">
+                            <option value="">All Status</option>
+                            <option value="false">Pending</option>
+                            <option value="true">Reviewed</option>
+                        </select>
+                        <button class="btn btn-primary" id="exportAlerts">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <div class="data-table-wrapper">
+                    <table class="data-table" id="alertsTable">
+                        <thead>
+                            <tr>
+                                <th>Alert ID</th>
+                                <th>Level</th>
+                                <th>User</th>
+                                <th>Stock</th>
+                                <th>Risk Score</th>
+                                <th>Patterns</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="alertsTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Trades Page -->
+            <div class="page-content" id="page-trades">
+                <div class="page-header">
+                    <h2><i class="fas fa-exchange-alt"></i> Trade History</h2>
+                    <div class="page-actions">
+                        <select class="filter-select" id="tradeTypeFilter">
+                            <option value="">All Types</option>
+                            <option value="BUY">Buy</option>
+                            <option value="SELL">Sell</option>
+                        </select>
+                        <select class="filter-select" id="fraudFilter">
+                            <option value="">All Trades</option>
+                            <option value="true">Fraudulent</option>
+                            <option value="false">Normal</option>
+                        </select>
+                        <button class="btn btn-primary" id="newTrade">
+                            <i class="fas fa-plus"></i> Analyze Trade
+                        </button>
+                    </div>
+                </div>
+
+                <div class="data-table-wrapper">
+                    <table class="data-table" id="tradesTable">
+                        <thead>
+                            <tr>
+                                <th>Trade ID</th>
+                                <th>User</th>
+                                <th>Stock</th>
+                                <th>Type</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Total Value</th>
+                                <th>Status</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tradesTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Analyze Trade Page -->
+            <div class="page-content" id="page-analyze">
+                <div class="page-header">
+                    <h2><i class="fas fa-microscope"></i> Analyze Trade</h2>
+                </div>
+
+                <div class="analyze-container">
+                    <div class="analyze-form-card">
+                        <h3>Trade Details</h3>
+                        <form id="analyzeForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>User ID</label>
+                                    <input type="number" id="analyzeUserId" required min="1"
+                                        placeholder="Enter user ID">
+                                </div>
+                                <div class="form-group">
+                                    <label>Stock ID</label>
+                                    <input type="number" id="analyzeStockId" required min="1"
+                                        placeholder="Enter stock ID">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Trade Type</label>
+                                    <select id="analyzeTradeType" required>
+                                        <option value="BUY">Buy</option>
+                                        <option value="SELL">Sell</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Quantity</label>
+                                    <input type="number" id="analyzeQuantity" required min="1"
+                                        placeholder="Enter quantity">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Price ($)</label>
+                                <input type="number" id="analyzePrice" required min="0.01" step="0.01"
+                                    placeholder="Enter price">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-search"></i> Analyze for Fraud
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="analyze-result-card" id="analyzeResult" style="display: none;">
+                        <div class="result-header">
+                            <h3>Analysis Result</h3>
+                            <span class="result-time" id="analysisTime"></span>
+                        </div>
+                        <div class="result-body">
+                            <div class="risk-gauge">
+                                <div class="gauge-circle" id="riskGauge">
+                                    <span class="gauge-value" id="riskValue">0</span>
+                                </div>
+                                <span class="gauge-label">Risk Score</span>
+                            </div>
+                            <div class="result-details">
+                                <div class="result-item">
+                                    <span class="result-label">Fraud Detected</span>
+                                    <span class="result-value" id="resultFraud">-</span>
+                                </div>
+                                <div class="result-item">
+                                    <span class="result-label">Alert Level</span>
+                                    <span class="result-value" id="resultLevel">-</span>
+                                </div>
+                                <div class="result-item">
+                                    <span class="result-label">ML Score</span>
+                                    <span class="result-value" id="resultMlScore">-</span>
+                                </div>
+                            </div>
+                            <div class="detected-patterns" id="detectedPatterns">
+                                <!-- Populated by JS -->
+                            </div>
+                            <div class="result-explanation" id="resultExplanation">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Page -->
+            <div class="page-content" id="page-users">
+                <div class="page-header">
+                    <h2><i class="fas fa-users"></i> User Management</h2>
+                    <div class="page-actions">
+                        <input type="text" class="search-input" placeholder="Search users..." id="userSearch">
+                    </div>
+                </div>
+
+                <div class="data-table-wrapper">
+                    <table class="data-table" id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Risk Profile</th>
+                                <th>Typical Order Size</th>
+                                <th>Daily Trades</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ML Model Page -->
+            <div class="page-content" id="page-model">
+                <div class="page-header">
+                    <h2><i class="fas fa-brain"></i> ML Model Management</h2>
+                </div>
+
+                <div class="model-dashboard">
+                    <div class="model-card">
+                        <div class="model-card-header">
+                            <i class="fas fa-cogs"></i>
+                            <h3>Model Configuration</h3>
+                        </div>
+                        <div class="model-card-body">
+                            <div class="config-item">
+                                <span class="config-label">Algorithm</span>
+                                <span class="config-value">Isolation Forest</span>
+                            </div>
+                            <div class="config-item">
+                                <span class="config-label">Contamination</span>
+                                <span class="config-value">20%</span>
+                            </div>
+                            <div class="config-item">
+                                <span class="config-label">Estimators</span>
+                                <span class="config-value">100</span>
+                            </div>
+                            <div class="config-item">
+                                <span class="config-label">Feature Count</span>
+                                <span class="config-value" id="configFeatures">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="model-card">
+                        <div class="model-card-header">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Detection Thresholds</h3>
+                        </div>
+                        <div class="model-card-body" id="thresholdsCard">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="model-card full-width">
+                        <div class="model-card-header">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h3>Model Training</h3>
+                        </div>
+                        <div class="model-card-body training-section">
+                            <p>Retrain the fraud detection model with the latest trading data.</p>
+                            <div class="training-actions">
+                                <button class="btn btn-primary" id="trainModelBtn">
+                                    <i class="fas fa-play"></i> Start Training
+                                </button>
+                                <div class="training-status" id="trainingStatus" style="display: none;">
+                                    <div class="spinner"></div>
+                                    <span>Training in progress...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stocks Page -->
+            <div class="page-content" id="page-stocks">
+                <div class="page-header">
+                    <h2><i class="fas fa-chart-bar"></i> Stock Listings</h2>
+                    <div class="page-actions">
+                        <select class="filter-select" id="sectorFilter">
+                            <option value="">All Sectors</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Energy">Energy</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="stocks-grid" id="stocksGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Alert Detail Modal -->
+    <div class="modal" id="alertModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Alert Details</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="alertModalBody">
+                <!-- Populated by JS -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+                <button class="btn btn-primary" id="markReviewed">
+                    <i class="fas fa-check"></i> Mark as Reviewed
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/charts-light.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
